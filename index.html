@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Path Navigator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #2ec4b6;
+            --warning: #ff9f1c;
+            --danger: #e71d36;
+            --gray: #6c757d;
+            --card-bg: #ffffff;
+            --bg-color: #f0f2f5;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --light: #2d2d2d;
+            --dark: #f8f9fa;
+            --gray: #a0a0a0;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--dark);
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 1.5rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 5rem 0;
+            text-align: center;
+            background: linear-gradient(rgba(67, 97, 238, 0.1), rgba(58, 12, 163, 0.1)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%234361ee" opacity="0.05"/><path d="M0 0L100 100M100 0L0 100" stroke="%234cc9f0" stroke-width="1" opacity="0.1"/></svg>');
+            background-size: 200px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: var(--gray);
+        }
+
+        /* Controls Section */
+        .controls {
+            background-color: var(--light);
+            padding: 2rem 0;
+            border-radius: 10px;
+            margin-top: -40px;
+            box-shadow: var(--shadow);
+            position: relative;
+            z-index: 10;
+        }
+
+        .controls-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .interest-selector {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .interest-selector label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .interest-selector select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            background-color: var(--card-bg);
+            color: var(--dark);
+            transition: var(--transition);
+        }
+
+        .interest-selector select:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            color: var(--dark);
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--light);
+        }
+
+        .theme-toggle i {
+            margin-right: 8px;
+        }
+
+        /* Career Cards Section */
+        .careers-section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .careers-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .career-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s forwards;
+        }
+
+        .career-card:nth-child(1) { animation-delay: 0.1s; }
+        .career-card:nth-child(2) { animation-delay: 0.2s; }
+        .career-card:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .career-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem;
+        }
+
+        .card-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card-info {
+            margin-bottom: 1.5rem;
+        }
+
+        .info-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+
+        .info-title i {
+            margin-right: 8px;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 0.5rem;
+        }
+
+        .skill {
+            background-color: var(--light);
+            color: var(--primary);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .resources a {
+            display: block;
+            color: var(--accent);
+            text-decoration: none;
+            padding: 8px 0;
+            transition: var(--transition);
+        }
+
+        .resources a:hover {
+            color: var(--secondary);
+            text-decoration: underline;
+        }
+
+        .resources a i {
+            margin-right: 8px;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .careers-container {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: linear-gradient(135deg, var(--primary), var(--secondary));
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem 0;
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+                transition: var(--transition);
+            }
+            
+            .nav-links.active {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            }
+            
+            .nav-links li {
+                margin: 1rem 0;
+            }
+            
+            .hero {
+                padding: 3rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .controls-container {
+                flex-direction: column;
+            }
+            
+            .interest-selector, .theme-toggle {
+                width: 100%;
+            }
+            
+            .careers-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-route"></i>
+                    <span>CareerPath</span>
+                </div>
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#"><i class="fas fa-compass"></i> Explore</a></li>
+                    <li><a href="#"><i class="fas fa-book"></i> Resources</a></li>
+                    <li><a href="#"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Career Path Navigator</h1>
+            <p>Discover careers that perfectly match your interests and skills. Find your ideal career path with personalized suggestions.</p>
+        </div>
+    </section>
+
+    <section class="controls">
+        <div class="container controls-container">
+            <div class="interest-selector">
+                <label for="interest"><i class="fas fa-heart"></i> Choose your area of interest</label>
+                <select id="interest">
+                    <option value="">Select an interest area</option>
+                    <option value="technology">Technology</option>
+                    <option value="business">Business & Management</option>
+                    <option value="arts">Arts & Design</option>
+                    <option value="science">Science & Research</option>
+                    <option value="healthcare">Healthcare</option>
+                    <option value="government">Government & Law</option>
+                    <option value="social">Social Work</option>
+                    <option value="media">Media & Communication</option>
+                </select>
+            </div>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i> Dark Mode
+            </button>
+        </div>
+    </section>
+
+    <section class="careers-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Recommended Career Paths</h2>
+                <p>Based on your interests, here are some careers you might find fulfilling</p>
+            </div>
+            <div class="careers-container" id="careersContainer">
+                <!-- Career cards will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Career Path</h3>
+                    <p>Your journey to finding the perfect career starts here. We help you navigate through countless possibilities to find your true calling.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Career Resources</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Success Stories</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Career Areas</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Technology</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Healthcare</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Business</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Creative Arts</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Public Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to receive career tips and industry insights.</p>
+                    <form>
+                        <div class="interest-selector" style="margin: 15px 0;">
+                            <input type="email" placeholder="Your email address" style="width: 100%; padding: 12px 16px; border-radius: 8px; border: none;">
+                        </div>
+                        <button class="theme-toggle" style="width: 100%; background: var(--accent); color: white; border: none;">
+                            <i class="fas fa-paper-plane"></i> Subscribe
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Career Path Navigator. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Career data storage
+        const careerData = {
+            technology: [
+                {
+                    title: "Software Developer",
+                    description: "Create applications and systems that run on computers and other devices. Software developers are the creative minds behind computer programs.",
+                    education: "Bachelor's in Computer Science or related field",
+                    skills: ["Programming", "Problem Solving", "Algorithms", "Debugging", "Software Design"],
+                    resources: [
+                        {name: "FreeCodeCamp", url: "https://www.freecodecamp.org/"},
+                        {name: "Codecademy", url: "https://www.codecademy.com/"},
+                        {name: "Stack Overflow", url: "https://stackoverflow.com/"}
+                    ]
+                },
+                {
+                    title: "Data Scientist",
+                    description: "Analyze and interpret complex data to help organizations make better decisions. Data scientists use statistical methods and ML algorithms.",
+                    education: "Master's in Data Science, Statistics, or Computer Science",
+                    skills: ["Python/R", "Machine Learning", "Data Visualization", "Statistics", "SQL"],
+                    resources: [
+                        {name: "Kaggle", url: "https://www.kaggle.com/"},
+                        {name: "Towards Data Science", url: "https://towardsdatascience.com/"},
+                        {name: "DataCamp", url: "https://www.datacamp.com/"}
+                    ]
+                },
+                {
+                    title: "Cybersecurity Analyst",
+                    description: "Protect computer systems and networks from cyber threats. Cybersecurity analysts implement security measures and monitor for breaches.",
+                    education: "Bachelor's in Cybersecurity, IT, or Computer Science",
+                    skills: ["Network Security", "Ethical Hacking", "Risk Assessment", "Incident Response", "Cryptography"],
+                    resources: [
+                        {name: "Cybrary", url: "https://www.cybrary.it/"},
+                        {name: "Hack The Box", url: "https://www.hackthebox.com/"},
+                        {name: "OWASP", url: "https://owasp.org/"}
+                    ]
+                }
+            ],
+            business: [
+                {
+                    title: "Business Analyst",
+                    description: "Bridge the gap between IT and business using data analytics to assess processes and recommend solutions.",
+                    education: "Bachelor's in Business Administration, Finance, or related field",
+                    skills: ["Data Analysis", "Requirements Gathering", "Process Modeling", "Stakeholder Management", "SQL"],
+                    resources: [
+                        {name: "International Institute of Business Analysis", url: "https://www.iiba.org/"},
+                        {name: "Modern Analyst", url: "https://www.modernanalyst.com/"},
+                        {name: "BABOK Guide", url: "https://www.iiba.org/babok-guide/"}
+                    ]
+                },
+                {
+                    title: "Marketing Manager",
+                    description: "Plan and execute marketing campaigns to promote products and services while analyzing market trends.",
+                    education: "Bachelor's in Marketing, Business, or Communications",
+                    skills: ["Digital Marketing", "Market Research", "Brand Management", "SEO/SEM", "Content Strategy"],
+                    resources: [
+                        {name: "HubSpot Academy", url: "https://academy.hubspot.com/"},
+                        {name: "Google Digital Garage", url: "https://learndigital.withgoogle.com/digitalgarage"},
+                        {name: "MarketingProfs", url: "https://www.marketingprofs.com/"}
+                    ]
+                }
+            ],
+            healthcare: [
+                {
+                    title: "Registered Nurse",
+                    description: "Provide patient care, educate patients and the public about health conditions, and offer emotional support.",
+                    education: "Bachelor of Science in Nursing (BSN) or Associate's Degree in Nursing (ADN)",
+                    skills: ["Patient Care", "Medical Knowledge", "Critical Thinking", "Empathy", "Attention to Detail"],
+                    resources: [
+                        {name: "American Nurses Association", url: "https://www.nursingworld.org/"},
+                        {name: "Nurse.org", url: "https://nurse.org/"},
+                        {name: "Johnson & Johnson Nursing", url: "https://nursing.jnj.com/"}
+                    ]
+                },
+                {
+                    title: "Physical Therapist",
+                    description: "Help patients improve movement and manage pain through exercises, stretches, and hands-on care.",
+                    education: "Doctor of Physical Therapy (DPT) degree",
+                    skills: ["Anatomy Knowledge", "Therapeutic Techniques", "Patient Assessment", "Rehabilitation Planning", "Communication"],
+                    resources: [
+                        {name: "American Physical Therapy Association", url: "https://www.apta.org/"},
+                        {name: "Physiopedia", url: "https://www.physio-pedia.com/"},
+                        {name: "PT Progress", url: "https://ptprogress.com/"}
+                    ]
+                }
+            ],
+            science: [
+                {
+                    title: "Research Scientist",
+                    description: "Design and conduct experiments to advance knowledge in a specific scientific field.",
+                    education: "Ph.D. in a scientific discipline",
+                    skills: ["Experimental Design", "Data Analysis", "Scientific Writing", "Lab Techniques", "Critical Thinking"],
+                    resources: [
+                        {name: "Nature Careers", url: "https://www.nature.com/naturecareers"},
+                        {name: "Science Magazine Careers", url: "https://www.sciencemag.org/careers"},
+                        {name: "ResearchGate", url: "https://www.researchgate.net/"}
+                    ]
+                },
+                {
+                    title: "Environmental Scientist",
+                    description: "Study the environment and develop solutions to environmental problems like pollution and climate change.",
+                    education: "Bachelor's or Master's in Environmental Science or related field",
+                    skills: ["Field Research", "Data Collection", "Environmental Regulations", "GIS", "Sustainability"],
+                    resources: [
+                        {name: "Environmental Protection Agency", url: "https://www.epa.gov/"},
+                        {name: "National Geographic Society", url: "https://www.nationalgeographic.org/"},
+                        {name: "EnvironmentalScience.org", url: "https://www.environmentalscience.org/"}
+                    ]
+                }
+            ],
+            // Other categories would follow the same pattern
+        };
+
+        // Default career data for when no selection is made
+        const defaultCareers = [
+            {
+                title: "Explore Career Paths",
+                description: "Select an area of interest from the dropdown menu to discover career options that match your passions and skills.",
+                education: "Various educational paths available",
+                skills: ["Select an interest to see relevant skills"],
+                resources: [
+                    {name: "Bureau of Labor Statistics", url: "https://www.bls.gov/"},
+                    {name: "CareerOneStop", url: "https://www.careeronestop.org/"},
+                    {name: "My Next Move", url: "https://www.mynextmove.org/"}
+                ]
+            },
+            {
+                title: "Find Your Passion",
+                description: "Discover careers that align with your interests in technology, business, healthcare, science, and more.",
+                education: "Explore educational requirements for different fields",
+                skills: ["Select an interest to see relevant skills"],
+                resources: [
+                    {name: "O*NET Online", url: "https://www.onetonline.org/"},
+                    {name: "LinkedIn Learning", url: "https://www.linkedin.com/learning/"},
+                    {name: "Coursera", url: "https://www.coursera.org/"}
+                ]
+            }
+        ];
+
+        // DOM elements
+        const interestSelect = document.getElementById('interest');
+        const careersContainer = document.getElementById('careersContainer');
+        const themeToggle = document.getElementById('themeToggle');
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        // Function to generate career cards
+        function generateCareerCards(careers) {
+            careersContainer.innerHTML = '';
+            
+            careers.forEach((career, index) => {
+                const card = document.createElement('div');
+                card.className = 'career-card';
+                card.innerHTML = `
+                    <div class="card-header">
+                        <h3>${career.title}</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-info">
+                            <p>${career.description}</p>
+                        </div>
+                        <div class="card-info">
+                            <div class="info-title"><i class="fas fa-graduation-cap"></i> Required Education</div>
+                            <p>${career.education}</p>
+                        </div>
+                        <div class="card-info">
+                            <div class="info-title"><i class="fas fa-tools"></i> Key Skills</div>
+                            <div class="skills">
+                                ${career.skills.map(skill => `<span class="skill">${skill}</span>`).join('')}
+                            </div>
+                        </div>
+                        <div class="card-info">
+                            <div class="info-title"><i class="fas fa-external-link-alt"></i> Useful Resources</div>
+                            <div class="resources">
+                                ${career.resources.map(resource => `<a href="${resource.url}" target="_blank"><i class="fas fa-link"></i> ${resource.name}</a>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                card.style.animationDelay = `${index * 0.1}s`;
+                careersContainer.appendChild(card);
+            });
+        }
+
+        // Initial career cards
+        generateCareerCards(defaultCareers);
+
+        // Event listener for interest selection
+        interestSelect.addEventListener('change', function() {
+            const selectedInterest = this.value;
+            
+            if (selectedInterest && careerData[selectedInterest]) {
+                generateCareerCards(careerData[selectedInterest]);
+            } else {
+                generateCareerCards(defaultCareers);
+            }
+        });
+
+        // Theme toggle functionality
+        themeToggle.addEventListener('click', function() {
+            document.body.classList.toggle('dark-mode');
+            const isDarkMode = document.body.classList.contains('dark-mode');
+            
+            if (isDarkMode) {
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // Check for saved theme preference
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+        }
+
+        // Mobile menu toggle
+        menuToggle.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Add animation to career cards when they come into view
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.6s forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe career cards
+        document.querySelectorAll('.career-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
